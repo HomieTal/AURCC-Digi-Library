@@ -1,0 +1,410 @@
+	<!doctype html>
+	<html lang="en">
+	<head>
+		<title>FeedBack Form</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+		
+		<link rel="stylesheet" href="style.css">
+	<style>
+		/* Navigation Styles */
+		.nav-container {
+				background:  #2a3a4b;
+				padding: 20px 0;
+				position: relative;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			}
+
+			nav {
+				max-width: 1200px;
+				margin: 0 auto;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 0 20px;
+			}
+
+			.nav-logo {
+				color: #f0e1ce;
+				font-size: 1.5em;
+				font-weight: bold;
+				text-decoration: none;
+				letter-spacing: 1px;
+				z-index: 100;
+			}
+
+			.nav-links {
+				display: flex;
+				gap: 30px;
+			}
+
+			.nav-links a {
+				color: #f0e1ce;
+				text-decoration: none;
+				font-size: 1.1em;
+				padding: 5px 10px;
+				transition: all 0.3s ease;
+				border-bottom: 2px solid transparent;
+			}
+
+			.nav-links a:hover {
+				color: #c9d6df;
+				border-bottom: 2px solid  #c9d6df;
+			}
+
+		
+		/* Main content */
+		.main-content {
+		margin-top: 0px;
+		padding: 0px;
+		
+		}
+
+		/* Overlay for mobile */
+		.overlay {
+		display: none;
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 998;
+		opacity: 0;
+		transition: opacity 0.3s ease-in-out;
+		}
+
+		.overlay.active {
+		display: block;
+		opacity: 1;
+		}
+		.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: #f0e1ce;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+
+		/* Mobile Navigation Styles */
+		@media (max-width: 768px) {
+				.hamburger {
+					display: flex;
+				}
+
+				.nav-links {
+					position: fixed;
+					top: 0;
+					right: -100%;
+					width: 70%;
+					height: 100vh;
+					background:#2a3a4b;
+					flex-direction: column;
+					align-items: center;
+					justify-content: center;
+					gap: 40px;
+					transition: all 0.3s ease;
+					z-index: 90;
+				}
+
+				.nav-links.active {
+					right: 0;
+				}
+
+				.nav-links a {
+					font-size: 1.2em;
+				}
+
+				/* Hamburger Animation */
+				.hamburger.active span:nth-child(1) {
+					transform: translateY(9px) rotate(45deg);
+				}
+
+				.hamburger.active span:nth-child(2) {
+					opacity: 0;
+				}
+
+				.hamburger.active span:nth-child(3) {
+					transform: translateY(-9px) rotate(-45deg);
+				}
+				.footer {
+				padding: 10px;
+				font-size: 2em;
+			}
+			.container {
+		min-height: calc(100vh - 150px); /* Adjust for mobile header/footer */
+		padding: 0.5rem;
+	}
+			}
+			/* Footer Styles */
+.footer {
+  padding: 1rem; /* Padding around the footer */
+  width: 100%; /* Full width */
+  background:#2a3a4b; /* Gradient background */
+  color: white;
+  text-align: center; /* Center the text */
+  position: relative; /* Position relative to allow absolute positioning if needed */
+  margin-top: auto;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow for depth */
+}
+
+/* Footer Content */
+.footer-content p {
+  margin: 0; /* Remove default margin */
+  font-size: 1rem; /* Font size */
+ color: white; /* Text color */
+}
+.copyright {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px 10px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.8em;
+            margin-top: auto;
+        }
+		/* Popup Modal Styles */
+.popup-message {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+}
+
+#close-popup {
+    margin-top: 10px;
+    padding: 5px 15px;
+    background-color: #2a3a4b;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#close-popup:hover {
+    background-color: #3c4e62;
+}
+
+
+	</style>
+		</head>
+		<body>
+				<!-- Top Bar -->
+				<div class="nav-container">
+					<nav>
+						<a href="#" class="nav-logo"></a>
+						<div class="hamburger">
+							<span></span>
+							<span></span>
+							<span></span>
+						</div>
+						<div class="nav-links">
+							<a href="home.php">Home</a>
+							<a href="StudentLS.html">Student Login</a>
+							<a href="Contact.html">Contact</a>
+						</div>
+					</nav>
+				</div>
+				<div class="overlay"></div>
+			
+		<section class="ftco-section">
+			<div class="container">
+				<div class="row justify-content-center">
+					<div class="col-md-6 text-center mb-5">
+						<h2 class="heading-section">FeedBack Form</Form></h2>
+					</div>
+				</div>
+				<div class="row justify-content-center">
+					<div class="col-md-12">
+						<div class="wrapper">
+							<div class="row mb-5">
+								<div class="col-md-3">
+									<div class="dbox w-100 text-center">
+								<div class="icon d-flex align-items-center justify-content-center">
+									<span class="fa fa-map-marker"></span>
+								</div>
+								<div class="text">
+								<p><span>Address:</span> Navavoor, Marudhamalai Road , Coimbatore - 641046</p>
+							</div>
+						</div>
+								</div>
+								<div class="col-md-3">
+									<div class="dbox w-100 text-center">
+								<div class="icon d-flex align-items-center justify-content-center">
+									<span class="fa fa-phone"></span>
+								</div>
+								<div class="text">
+								<p><span>Phone:</span> <a href="tel://"></a></p>
+							</div>
+						</div>
+								</div>
+								<div class="col-md-3">
+									<div class="dbox w-100 text-center">
+								<div class="icon d-flex align-items-center justify-content-center">
+									<span class="fa fa-paper-plane"></span>
+								</div>
+								<div class="text">
+								<p><span>Email:</span> <a href="mailto:crackudevelopers@gmail.com.com"> crackudevelopers@gmail.com</a></p>
+							</div>
+						</div>
+								</div>
+								<div class="col-md-3">
+									<div class="dbox w-100 text-center">
+								<div class="icon d-flex align-items-center justify-content-center">
+									<span class="fa fa-globe"></span>
+								</div>
+								<div class="text">
+								<p><span>Website</span> <a href="#">yoursite.com</a></p>
+							</div>
+						</div>
+								</div>
+							</div>
+							<div class="row no-gutters">
+								<div class="col-md-7">
+									<div class="contact-wrap w-100 p-md-5 p-4">
+										<h3 class="mb-4">Contact Us</h3>
+										<div id="form-message-warning" class="mb-4"></div> 
+								<div id="form-message-success" class="mb-4">
+								Your message was sent, thank you!
+								</div>
+										<form id="feedback-form" method="POST" action="submit_form.php">
+											<div class="row">
+												<div class="col-md-6">
+													<div class="form-group">
+														<label class="label" for="name">Full Name</label>
+														<input type="text" class="form-control" name="name" id="name" placeholder="Name">
+													</div>
+												</div>
+												<div class="col-md-6"> 
+													<div class="form-group">
+														<label class="label" for="email">Email Address</label>
+														<input type="email" class="form-control" name="email" id="email" placeholder="Email">
+													</div>
+												</div>
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="label" for="subject">Subject</label>
+														<input type="text" class="form-control" name="subject" id="subject" placeholder="Subject">
+													</div>
+												</div>
+												<div class="col-md-12">
+													<div class="form-group">
+														<label class="label" for="#">Message</label>
+														<textarea name="message" class="form-control" id="message" cols="30" rows="4" placeholder="Message"></textarea>
+													</div>
+												</div>
+												<div class="col-md-12">
+													<div class="form-group">
+														<input type="submit" value="Send Message" class="btn btn-primary">
+														<div class="submitting"></div>
+													</div>
+												</div>
+											</div>
+										</form>
+									</div>
+								</div>
+								<div class="col-md-5 d-flex align-items-stretch">
+									<div class="info-wrap w-100 p-5 img" style="background-image: url(images/Comp_logo.jpeg);">
+						</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<script>
+			const hamburger = document.querySelector('.hamburger');
+			const navLinks = document.querySelector('.nav-links');
+			const overlay = document.querySelector('.overlay');
+		  
+			hamburger.addEventListener('click', () => {
+			  hamburger.classList.toggle('active');
+			  navLinks.classList.toggle('active');
+			  overlay.classList.toggle('active');
+			});
+		  
+			overlay.addEventListener('click', () => {
+			  hamburger.classList.remove('active');
+			  navLinks.classList.remove('active');
+			  overlay.classList.remove('active');
+			});
+		  </script>
+		  <script>
+document.getElementById('feedback-form').addEventListener('submit', function(e) {
+    e.preventDefault(); // Stop form from submitting normally
+
+    const form = e.target;
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        const popupMessage = document.getElementById('popup-message');
+        const popupText = document.getElementById('popup-message-text');
+
+        if (data.status === 'success') {
+            popupText.textContent = data.message;  // Set success message
+        } else {
+            popupText.textContent = data.message;  // Set error message
+        }
+
+        // Show the popup
+        popupMessage.style.display = 'flex';
+    })
+    .catch(error => {
+        document.getElementById('popup-message-text').textContent = 'Something went wrong. Please try again later.';
+        document.getElementById('popup-message').style.display = 'flex';
+    });
+});
+
+document.getElementById('close-popup').addEventListener('click', function() {
+    const popupMessage = document.getElementById('popup-message');
+    popupMessage.style.display = 'none';
+});
+
+			</script>
+			
+		    <div class="copyright">
+				<p>© 2025 AURCC Digital Library. All Rights Reserved.</p>
+			</div>
+			<!-- Popup Modal -->
+<div id="popup-message" class="popup-message">
+    <div class="popup-content">
+        <p id="popup-message-text"></p>
+        <button id="close-popup">Close</button>
+    </div>
+</div>
+
+		</body>
+	</html>
+

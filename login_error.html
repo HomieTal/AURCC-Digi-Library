@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up & Login - AURCC Digital Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Body and General Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensure full height to push footer to the bottom */
+        }
+
+        nav {
+            background-color: #4CAF50;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;  /* Align the nav items to the right */
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 5px 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            font-size: 0.9em;
+        }
+
+        nav a:hover {
+            color: #dfffd6;
+        }
+
+        /* Container for Form and Image */
+        .form-container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 10px auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;  /* Reduced gap */
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .form-container img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Section */
+        .form-section {
+            max-width: 500px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .form-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        /* Input fields with icons */
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 12px 12px 45px;  /* Increased left padding to create space between icon and text */
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        /* Icon styling */
+        .form-group i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4CAF50; /* Change icon color to a green shade */
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(45deg, #4CAF50, #81C784);
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1em;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(45deg, #388E3C, #66BB6A);
+        }
+
+        /* Options (Sign Up, Forgot Password) Links */
+        .options {
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        .options a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 1em;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .options a:hover {
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Media Queries for Mobile View (below 768px) */
+        @media (max-width: 767px) {
+            nav ul {
+                justify-content: space-between; /* Align nav items to both sides */
+                padding: 0;
+                margin: 0;
+                width: 100%; /* Make sure nav items span the full width */
+            }
+
+            nav {
+                padding: 10px; /* Reduce padding to ensure it fits the screen */
+            }
+
+            .form-container {
+                flex-direction: column; /* Stack items vertically */
+                padding: 10px; /* Add padding for better spacing on small screens */
+                margin: 0; /* Remove margins to ensure it touches the screen edges */
+            }
+
+            /* Ensure the image and form section take the full width */
+            .form-container .image-container {
+                order: -1; /* Move the image to the top */
+                width: 100%; /* Ensure the image takes full width */
+                margin-bottom: 20px; /* Add space between image and form */
+            }
+
+            .form-container img {
+                max-width: 100%; /* Ensure image scales correctly */
+                height: auto;
+            }
+
+            .form-container .form-section {
+                width: 100%; /* Form takes full width on mobile */
+            }
+
+            button[type="submit"] {
+                width: auto; /* Allow the submit button to resize properly */
+                margin-top: 20px;
+            }
+
+            .options a {
+                font-size: 0.9em; /* Make links smaller on mobile */
+            }
+        }
+
+        /* Footer Styles */
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px 10px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.8em;
+            margin-top: auto; /* Push footer to the bottom of the page */
+        }
+
+        /* Modal Popup for Forgot Password */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        /* Styling for select input (already defined, but included for reference) */
+.form-group select {
+    width: 100%;
+    padding: 12px 12px 12px 45px;  /* Adjust left padding for spacing */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+    box-sizing: border-box;
+}
+
+.form-group select:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+    /* Style for the modal background */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* semi-transparent background */
+        display: none; /* hidden by default */
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    /* Style for the popup box */
+    .modal-box {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Style for the close button */
+    .close-btn {
+        margin-top: 15px;
+        padding: 8px 16px;
+        background-color: #007BFF;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .close-btn:hover {
+        background-color: #0056b3;
+    }
+</style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sign In Section -->
+    <section class="login-section" id="login-section">
+        <br>
+        <br>
+
+        <div class="form-container">
+            <div class="image-container">
+                <img src="images/signin-image.jpg" alt="Login Image"width="500" height="600">
+            </div>
+            <div class="form-section">
+                <h2>Login</h2>
+                <form action="login.php" method="POST">
+                    <div class="form-group">
+                        <i class="material-icons">person</i>
+                        <input type="text" id="register_number" name="register_number" required pattern="7100\d{8}" title="Please enter a 12-digit register number" placeholder="Enter Register Number">
+                    </div>
+
+                    <div class="form-group">
+                        <i class="material-icons">lock</i>
+                        <input type="password" id="password" name="password" required placeholder="Enter a Password">
+                    </div>
+
+                    <button type="submit">Login</button>
+                </form>
+<br>
+                <div class="options">
+                    <a href="signup.php" id="signup-link">Sign Up</a>
+                    <a href="javascript:void(0);" id="forgot-password-link">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgot-password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Reset Your Password</h2>
+            <form action="forgot-password.php" method="POST">
+                <div class="form-group">
+                    <i class="material-icons">email</i>
+                    <input type="email" id="email" name="email" required placeholder="Enter Your Email">
+                </div>
+                <button type="submit">Send Reset Link</button>
+            </form>
+        </div>
+    </div>
+
+<br>
+            <div class="options">
+                <a href="javascript:void(0);" id="signin-link">Already have an account? Sign In</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <div class="copyright">
+        <p>© 2024 AURCC Digital Library. All Rights Reserved.</p>
+    </div>
+
+    <script>
+        // JavaScript to handle SignUp and Forgot Password popups
+        document.getElementById("signup-link").addEventListener("click", function() {
+            document.getElementById("login-section").style.display = "none";
+            document.getElementById("signup-section").style.display = "block";
+        });
+
+        document.getElementById("signin-link").addEventListener("click", function() {
+            document.getElementById("signup-section").style.display = "none";
+            document.getElementById("login-section").style.display = "block";
+        });
+
+        document.getElementById("forgot-password-link").addEventListener("click", function() {
+            document.getElementById("forgot-password-modal").style.display = "block";
+        });
+
+        document.querySelector(".close").addEventListener("click", function() {
+            document.getElementById("forgot-password-modal").style.display = "none";
+        });
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById("forgot-password-modal")) {
+                document.getElementById("forgot-password-modal").style.display = "none";
+            }
+        };
+    </script>
+    <div class="modal-overlay" id="popupBox">
+        <div class="modal-box">
+            <p>User Name Or Password Is Incrroct</p>
+            <button class="close-btn" onclick="goBack()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to open the popup
+        function openPopup() {
+            document.getElementById("popupBox").style.display = "flex";
+        }
+
+        // Show the popup automatically when the page loads
+        window.onload = function() {
+            openPopup();
+        };
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+
+</body>
+</html>
+
